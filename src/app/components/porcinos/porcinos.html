@@ -1,0 +1,367 @@
+<div class="container-fluid p-0">
+
+  <!-- ══════════════════════════════════════════════════
+       HERO — Colores ICA
+  ══════════════════════════════════════════════════ -->
+  <div class="ica-hero px-4 pt-4 pb-4">
+
+    <!-- Franja institucional -->
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="ica-logo-badge">
+        <span class="ica-logo-text">ICA</span>
+      </div>
+      <div>
+        <h5 class="mb-0 fw-bold text-white lh-1">Instituto Colombiano Agropecuario</h5>
+        <small class="text-white opacity-75">PorkColombia · Metodología EBA Porcina v3.0 · 2024</small>
+      </div>
+    </div>
+
+    <!-- Título -->
+    <div class="ica-title-block mb-3">
+      <h1 class="ica-main-title mb-0">🐷 Evaluación de Bienestar Animal — Especie Porcina</h1>
+    </div>
+
+    <!-- Descripción del plan -->
+    <div class="ica-desc-card mb-4">
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <h6 class="ica-desc-title">📋 ¿Para qué sirve esta herramienta?</h6>
+          <p class="ica-desc-text mb-2">
+            Esta página te permite <strong>evaluar y registrar el nivel de bienestar animal</strong>
+            en predios porcícolas, siguiendo los estándares establecidos por el ICA y PorkColombia
+            en la Metodología v3.0 (2024). Para cada indicador encontrarás una descripción del criterio
+            de calificación y un selector para registrar el puntaje observado en campo.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="ica-pill pill-mbr">📦 MBR — Recursos (25%)</span>
+            <span class="ica-pill pill-mba">🐖 MBA — Animal (60%)</span>
+            <span class="ica-pill pill-mbg">📄 MBG — Gestión (15%)</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <h6 class="ica-desc-title">🏆 Escala de clasificación del predio</h6>
+          <div class="ica-scale">
+            <div class="ica-scale-item"><span class="dot dot-excelente"></span>≥ 90% — <strong>Excelente</strong> Bienestar</div>
+            <div class="ica-scale-item"><span class="dot dot-alto"></span>≥ 75% — <strong>Alto</strong> Bienestar</div>
+            <div class="ica-scale-item"><span class="dot dot-medio"></span>≥ 50% — <strong>Medio</strong> Bienestar</div>
+            <div class="ica-scale-item"><span class="dot dot-bajo"></span>&lt; 50% — <strong>Bajo</strong> Bienestar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard de puntajes -->
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="ica-score-card">
+          <small class="ica-score-label">MBR (25%)</small>
+          <div class="ica-score-value" [ngClass]="promedioMBR >= 75 ? 'score-ok' : 'score-fail'">
+            {{ promedioMBR | number:'1.0-0' }}%
+          </div>
+          <div class="ica-score-bar">
+            <div class="ica-score-fill" [style.width.%]="promedioMBR"
+              [ngClass]="promedioMBR >= 75 ? 'fill-ok' : 'fill-fail'"></div>
+          </div>
+          <small class="text-muted">{{ criteriosMBR.length }} indicadores</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ica-score-card">
+          <small class="ica-score-label">MBA (60%)</small>
+          <div class="ica-score-value" [ngClass]="promedioMBA >= 75 ? 'score-ok' : 'score-fail'">
+            {{ promedioMBA | number:'1.0-0' }}%
+          </div>
+          <div class="ica-score-bar">
+            <div class="ica-score-fill" [style.width.%]="promedioMBA"
+              [ngClass]="promedioMBA >= 75 ? 'fill-ok' : 'fill-fail'"></div>
+          </div>
+          <small class="text-muted">{{ criteriosMBA.length }} indicadores</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ica-score-card">
+          <small class="ica-score-label">MBG (15%)</small>
+          <div class="ica-score-value" [ngClass]="promedioMBG >= 75 ? 'score-ok' : 'score-fail'">
+            {{ promedioMBG | number:'1.0-0' }}%
+          </div>
+          <div class="ica-score-bar">
+            <div class="ica-score-fill" [style.width.%]="promedioMBG"
+              [ngClass]="promedioMBG >= 75 ? 'fill-ok' : 'fill-fail'"></div>
+          </div>
+          <small class="text-muted">{{ criteriosMBG.length }} indicadores</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ica-global-card" [ngClass]="estadoFinal.cardClass">
+          <small class="global-label">Calificación Global</small>
+          <div class="global-value">{{ calificacionGlobal }}%</div>
+          <div class="global-nivel">{{ estadoFinal.nivel }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row gx-2 gy-2 align-items-center mt-3">
+      <div class="col-auto">
+        <label class="form-label mb-0">ID Evaluación:</label>
+      </div>
+      <div class="col-auto" style="min-width: 220px;">
+        <input class="form-control form-control-sm" type="text" [(ngModel)]="evaluacionId" placeholder="Ej. 1">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary btn-sm" (click)="guardar()" [disabled]="!evaluacionId">
+          <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">save</mat-icon>
+          Guardar resultados
+        </button>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-warning btn-sm" (click)="generarRecomendaciones()" [disabled]="!evaluacionId">
+          <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">auto_awesome</mat-icon>
+          Generar recomendaciones
+        </button>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-success btn-sm" (click)="descargarRecomendacionesPDF()" [disabled]="!evaluacionId">
+          <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">picture_as_pdf</mat-icon>
+          Descargar PDF
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TABS
+  ══════════════════════════════════════════════════ -->
+  <div class="px-4 pb-4 pt-3">
+    <mat-tab-group dynamicHeight class="ica-tabs shadow-sm rounded bg-white">
+
+      <!-- ── TAB 1: MBR ── -->
+      <mat-tab label="1. RECURSOS (MBR)">
+        <div class="p-3">
+
+          <div class="ica-tab-header mb-4">
+            <h6 class="mb-1 fw-bold text-ica-green">📦 Medidas Basadas en los Recursos</h6>
+            <small class="text-muted">
+              Evalúan el entorno físico donde viven los animales: comederos, bebederos, espacios disponibles,
+              ventilación, iluminación y enriquecimiento ambiental.
+            </small>
+          </div>
+
+          <!-- Tarjeta por indicador -->
+          <div class="indicador-card" *ngFor="let item of criteriosMBR">
+            <div class="indicador-header">
+              <span class="indicador-id">{{ item.id }}</span>
+              <span class="indicador-titulo">{{ item.titulo }}</span>
+              <span class="indicador-badge ms-auto"
+                [ngClass]="item.puntos === 100 ? 'badge-ok' : item.puntos === 0 ? 'badge-fail' : 'badge-warn'">
+                {{ item.puntos }} pts
+              </span>
+            </div>
+            <div class="indicador-body">
+              <p class="indicador-desc">📌 {{ item.desc }}</p>
+              <div class="indicador-actions">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <label class="text-muted small fw-bold mb-0">Calificación:</label>
+                  <select class="form-select form-select-sm ica-select"
+                    [(ngModel)]="item.puntos"
+                    [ngClass]="item.puntos === 100 ? 'select-ok' : item.puntos === 0 ? 'select-fail' : 'select-warn'">
+                    <option *ngFor="let op of opciones(item)" [ngValue]="op.valor">{{ op.texto }}</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm"
+                    [ngClass]="item.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'comentario')" title="Agregar comentario">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.comentario ? 'chat' : 'chat_bubble_outline' }}
+                    </mat-icon>
+                  </button>
+                  <button class="btn btn-sm"
+                    [ngClass]="item.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'imagen')" title="Agregar imagen">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}
+                    </mat-icon>
+                    <span *ngIf="item.imagenes.length > 0" class="ms-1">{{ item.imagenes.length }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </mat-tab>
+
+      <!-- ── TAB 2: MBA ── -->
+      <mat-tab label="2. ANIMAL (MBA)">
+        <div class="p-3">
+
+          <div class="ica-tab-header mb-4">
+            <h6 class="mb-1 fw-bold text-ica-green">🐖 Medidas Basadas en el Animal</h6>
+            <small class="text-muted">
+              Evalúan directamente el estado de los animales: condición corporal, higiene, comportamiento
+              (jadeo, amontonamiento), lesiones y la relación con el ser humano.
+            </small>
+          </div>
+
+          <div class="indicador-card" *ngFor="let item of criteriosMBA">
+            <div class="indicador-header">
+              <span class="indicador-id">{{ item.id }}</span>
+              <span class="indicador-titulo">{{ item.titulo }}</span>
+              <span class="indicador-badge ms-auto"
+                [ngClass]="item.puntos === 100 ? 'badge-ok' : item.puntos === 0 ? 'badge-fail' : 'badge-warn'">
+                {{ item.puntos }} pts
+              </span>
+            </div>
+            <div class="indicador-body">
+              <p class="indicador-desc">📌 {{ item.desc }}</p>
+              <div class="indicador-actions">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <label class="text-muted small fw-bold mb-0">Calificación:</label>
+                  <select class="form-select form-select-sm ica-select"
+                    [(ngModel)]="item.puntos"
+                    [ngClass]="item.puntos === 100 ? 'select-ok' : item.puntos === 0 ? 'select-fail' : 'select-warn'">
+                    <option *ngFor="let op of opciones(item)" [ngValue]="op.valor">{{ op.texto }}</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm"
+                    [ngClass]="item.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'comentario')">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.comentario ? 'chat' : 'chat_bubble_outline' }}
+                    </mat-icon>
+                  </button>
+                  <button class="btn btn-sm"
+                    [ngClass]="item.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'imagen')">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}
+                    </mat-icon>
+                    <span *ngIf="item.imagenes.length > 0" class="ms-1">{{ item.imagenes.length }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </mat-tab>
+
+      <!-- ── TAB 3: MBG ── -->
+      <mat-tab label="3. GESTIÓN (MBG)">
+        <div class="p-3">
+
+          <div class="ica-tab-header mb-4">
+            <h6 class="mb-1 fw-bold text-ica-green">📄 Medidas Basadas en la Gestión</h6>
+            <small class="text-muted">
+              Evalúan documentos y procedimientos: identificación animal, planes sanitarios, uso correcto
+              de medicamentos, registros de mortalidad, prácticas dolorosas y capacitación del personal.
+            </small>
+          </div>
+
+          <div class="indicador-card" *ngFor="let item of criteriosMBG">
+            <div class="indicador-header">
+              <span class="indicador-id">{{ item.id }}</span>
+              <span class="indicador-titulo">{{ item.titulo }}</span>
+              <span class="indicador-badge ms-auto"
+                [ngClass]="item.puntos === 100 ? 'badge-ok' : item.puntos === 0 ? 'badge-fail' : 'badge-warn'">
+                {{ item.puntos }} pts
+              </span>
+            </div>
+            <div class="indicador-body">
+              <p class="indicador-desc">📌 {{ item.desc }}</p>
+              <div class="indicador-actions">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <label class="text-muted small fw-bold mb-0">Calificación:</label>
+                  <select class="form-select form-select-sm ica-select"
+                    [(ngModel)]="item.puntos"
+                    [ngClass]="item.puntos === 100 ? 'select-ok' : item.puntos === 0 ? 'select-fail' : 'select-warn'">
+                    <option *ngFor="let op of opciones(item)" [ngValue]="op.valor">{{ op.texto }}</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm"
+                    [ngClass]="item.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'comentario')">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.comentario ? 'chat' : 'chat_bubble_outline' }}
+                    </mat-icon>
+                  </button>
+                  <button class="btn btn-sm"
+                    [ngClass]="item.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                    (click)="abrirModal(item, 'imagen')">
+                    <mat-icon style="font-size:16px;line-height:16px;">
+                      {{ item.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}
+                    </mat-icon>
+                    <span *ngIf="item.imagenes.length > 0" class="ms-1">{{ item.imagenes.length }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       MODAL
+  ══════════════════════════════════════════════════ -->
+  <div class="modal-backdrop fade show" *ngIf="modalActivo" (click)="cerrarModal()"></div>
+
+  <div class="modal fade show d-block" *ngIf="modalActivo" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header ica-modal-header" (click)="$event.stopPropagation()">
+          <h5 class="modal-title text-white">
+            {{ modalTipo === 'comentario' ? '💬 Comentario' : '📎 Imágenes' }}
+            <span class="badge bg-warning text-dark ms-2">{{ modalActivo.id }}</span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+        </div>
+
+        <div class="modal-body" (click)="$event.stopPropagation()">
+          <ng-container *ngIf="modalTipo === 'comentario'">
+            <label class="form-label text-muted small">{{ modalActivo.titulo }}</label>
+            <textarea class="form-control" rows="4"
+              placeholder="Escribe tu observación sobre este indicador..."
+              [(ngModel)]="modalActivo.comentario"></textarea>
+          </ng-container>
+
+          <ng-container *ngIf="modalTipo === 'imagen'">
+            <input type="file" class="form-control mb-3" accept="image/*" multiple
+              (change)="onImagenSeleccionada($event, modalActivo)">
+            <div class="row g-2 mt-1">
+              <div class="col-6" *ngFor="let img of modalActivo.imagenes; let i = index">
+                <div class="position-relative">
+                  <img [src]="img" class="img-fluid rounded"
+                    style="max-height:150px; object-fit:cover; width:100%;">
+                  <button class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1"
+                    (click)="eliminarImagen(modalActivo, i)">
+                    <mat-icon style="font-size:14px;line-height:14px;">close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p *ngIf="modalActivo.imagenes.length === 0" class="text-muted text-center mt-2">
+              No hay imágenes adjuntas
+            </p>
+          </ng-container>
+        </div>
+
+        <div class="modal-footer" (click)="$event.stopPropagation()">
+          <button class="btn btn-ica" (click)="cerrarModal()">
+            <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">save</mat-icon>
+            Guardar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

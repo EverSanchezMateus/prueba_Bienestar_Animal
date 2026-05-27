@@ -1,0 +1,173 @@
+// prisma/schema.prisma
+// Base de datos: PostgreSQL
+// Proyecto: Evaluación Bienestar Animal Porcinos — ICA / PorkColombia 2024
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────
+// USUARIOS — Login y roles
+// ─────────────────────────────────────────────────────────────
+model Usuario {
+  id           Int           @id @default(autoincrement())
+  nombre       String
+  email        String        @unique
+  password     String        // bcrypt hash
+  rol          Rol           @default(EVALUADOR)
+  activo       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  evaluaciones Evaluacion[]
+
+  @@map("usuarios")
+}
+
+enum Rol {
+  ADMIN
+  EVALUADOR
+  VISOR
+}
+
+// ─────────────────────────────────────────────────────────────
+// PREDIOS — Granjas porcícolas
+// ─────────────────────────────────────────────────────────────
+model Predio {
+  id              Int           @id @default(autoincrement())
+  nombre          String
+  nit             String?       @unique
+  departamento    String
+  municipio       String
+  direccion       String?
+  propietario     String
+  telefonoProp    String?
+  tipoProduccion  TipoProduccion
+  estratoProductivo EstratoProductivo
+  numHembras      Int?          // número de hembras de cría
+  numGordos       Int?          // número de animales en engorde
+  activo          Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  evaluaciones    Evaluacion[]
+
+  @@map("predios")
+}
+
+enum TipoProduccion {
+  REPRODUCTORAS_CRIA
+  LEVANTE_CEBA
+  CICLO_COMPLETO
+  TRASPATIO
+}
+
+enum EstratoProductivo {
+  TECNIFICADO_COMERCIAL   // >100 hembras o >600 gordos
+  COMERCIAL_INDUSTRIAL    // 10-100 hembras o 100-600 gordos
+  COMERCIAL_FAMILIAR      // 3-10 hembras o 15-100 gordos
+  TRASPATIO               // <3 hembras o <15 gordos
+}
+
+// ─────────────────────────────────────────────────────────────
+// EVALUACIÓN — Cabecera del formulario
+// ─────────────────────────────────────────────────────────────
+model Evaluacion {
+  id                Int           @id @default(autoincrement())
+  predio            Predio        @relation(fields: [predioId], references: [id])
+  predioId          Int
+  evaluador         Usuario       @relation(fields: [evaluadorId], references: [id])
+  evaluadorId       Int
+  fechaEvaluacion   DateTime      @default(now())
+
+  // Puntajes globales calculados (se guardan para historial)
+  promedioMBR       Float         @default(0)  // Medidas Basadas en Recursos (25%)
+  promedioMBA       Float         @default(0)  // Medidas Basadas en Animal (60%)
+  promedioMBG       Float         @default(0)  // Medidas Basadas en Gestión (15%)
+  calificacionGlobal Float        @default(0)  // MBA*0.60 + MBR*0.25 + MBG*0.15
+  nivelBienestar    NivelBienestar @default(BAJO)
+
+  observacionGeneral String?      @db.Text
+  estado            EstadoEvaluacion @default(EN_PROGRESO)
+
+  resultados        ResultadoIndicador[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@map("evaluaciones")
+}
+
+enum NivelBienestar {
+  EXCELENTE   // >= 90%
+  ALTO        // >= 75%
+  MEDIO       // >= 50%
+  BAJO        // < 50%
+}
+
+enum EstadoEvaluacion {
+  EN_PROGRESO
+  COMPLETADA
+  REVISADA
+}
+
+// ─────────────────────────────────────────────────────────────
+// INDICADORES — Catálogo fijo ICA (se puebla con seed)
+// ─────────────────────────────────────────────────────────────
+model Indicador {
+  id          Int       @id @default(autoincrement())
+  codigo      String    @unique  // ej: "1.1", "2.3", "3.15"
+  tipo        TipoMedida
+  titulo      String
+  descripcion String    @db.Text
+  tipoOpciones String   // BIN | 3N | 4N | 5N | BEBE | MORT_L | MORT_H | MORT_P | ALIM | SACRIFICIO
+  activo      Boolean   @default(true)
+
+  resultados  ResultadoIndicador[]
+
+  @@map("indicadores")
+}
+
+enum TipoMedida {
+  MBR   // Medidas Basadas en Recursos
+  MBA   // Medidas Basadas en Animal
+  MBG   // Medidas Basadas en Gestión
+}
+
+// ─────────────────────────────────────────────────────────────
+// RESULTADO POR INDICADOR — El puntaje asignado en cada evaluación
+// ─────────────────────────────────────────────────────────────
+model ResultadoIndicador {
+  id            Int         @id @default(autoincrement())
+  evaluacion    Evaluacion  @relation(fields: [evaluacionId], references: [id], onDelete: Cascade)
+  evaluacionId  Int
+  indicador     Indicador   @relation(fields: [indicadorId], references: [id])
+  indicadorId   Int
+  puntos        Int         @default(0)   // 0, 20, 55, 80, 100
+  comentario    String?     @db.Text
+
+  imagenes      Imagen[]
+
+  @@unique([evaluacionId, indicadorId])
+  @@map("resultados_indicador")
+}
+
+// ─────────────────────────────────────────────────────────────
+// IMÁGENES — Evidencia fotográfica por indicador
+// ─────────────────────────────────────────────────────────────
+model Imagen {
+  id            Int                  @id @default(autoincrement())
+  resultado     ResultadoIndicador   @relation(fields: [resultadoId], references: [id], onDelete: Cascade)
+  resultadoId   Int
+  nombreArchivo String
+  rutaArchivo   String               // ruta local: uploads/evaluacion_1/1.1/foto.jpg
+  mimeType      String
+  tamanoBytes   Int
+  createdAt     DateTime             @default(now())
+
+  @@map("imagenes")
+}
