@@ -26,16 +26,21 @@
         </div>
 
         <nav class="nav flex-column">
-            <a class="nav-link d-flex align-items-center text-dark fw-bold" routerLink="inicio"
-                (click)="sidenav.mode=='over' && sidenav.toggle()">
-                <i class="bi bi-person me-2"></i> Inicio
-            </a>
-            <a class="nav-link d-flex align-items-center text-dark fw-bold" routerLink="grupo01"
-                (click)="sidenav.mode=='over' && sidenav.toggle()">
-                <i class="bi bi-person me-2"></i> Grupo1
-            </a>
-
-        </nav>
+    <a class="nav-link d-flex align-items-center text-dark fw-bold" routerLink="inicio"
+        (click)="sidenav.mode=='over' && sidenav.toggle()">
+        <i class="bi bi-house-door me-2"></i> Inicio
+    </a>
+    
+    <a class="nav-link d-flex align-items-center text-dark fw-bold" routerLink="grupo01"
+        (click)="sidenav.mode=='over' && sidenav.toggle()">
+        <i class="bi bi-people me-2"></i> Grupo1
+    </a>
+    
+    <a class="nav-link d-flex align-items-center text-dark fw-bold" routerLink="golondrinas"
+        (click)="sidenav.mode=='over' && sidenav.toggle()">
+        <i class="bi bi-bird me-2"></i> Evaluación Golondrinas
+    </a>
+</nav>
     </mat-sidenav>
 
     <mat-sidenav-content class="flex-grow-1">
