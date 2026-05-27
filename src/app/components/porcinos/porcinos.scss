@@ -1,0 +1,266 @@
+// ══════════════════════════════════════════════════════════════
+// porcinos.scss — Evaluación Bienestar Animal Porcinos
+// Paleta ICA: Verde #2e7a35 | Amarillo #f5c400 | Blanco
+// ══════════════════════════════════════════════════════════════
+
+$ica-green:       #2e7a35;
+$ica-green-dark:  #1e5425;
+$ica-green-light: #e8f5e9;
+$ica-yellow:      #f5c400;
+$ica-yellow-dark: #c9a200;
+$ica-white:       #ffffff;
+
+// ── HERO ──────────────────────────────────────────────────────
+.ica-hero {
+  background: linear-gradient(135deg, $ica-green-dark 0%, $ica-green 100%);
+  border-bottom: 4px solid $ica-yellow;
+}
+
+.ica-logo-badge {
+  width: 52px; height: 52px;
+  background: $ica-yellow;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.ica-logo-text {
+  font-size: 1rem; font-weight: 900;
+  color: $ica-green-dark; letter-spacing: 1px;
+}
+
+.ica-title-block {
+  border-left: 4px solid $ica-yellow;
+  padding-left: 12px;
+}
+.ica-main-title {
+  font-size: 1.6rem; font-weight: 800;
+  color: $ica-white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+// ── DESCRIPCIÓN ───────────────────────────────────────────────
+.ica-desc-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.ica-desc-title {
+  color: $ica-yellow; font-weight: 700;
+  font-size: 0.85rem; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 6px;
+}
+.ica-desc-text {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.87rem; line-height: 1.55;
+}
+
+.ica-pill {
+  font-size: 0.76rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+}
+.pill-mbr { background: rgba(245,196,0,0.22); color: $ica-yellow;  border: 1px solid rgba(245,196,0,0.4); }
+.pill-mba { background: rgba(255,255,255,0.18); color: $ica-white; border: 1px solid rgba(255,255,255,0.35); }
+.pill-mbg { background: rgba(165,214,167,0.18); color: #a5d6a7;   border: 1px solid rgba(165,214,167,0.35); }
+
+.ica-scale        { display: flex; flex-direction: column; gap: 6px; }
+.ica-scale-item   { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.9); font-size: 0.83rem; }
+.dot              { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dot-excelente    { background: #43a047; }
+.dot-alto         { background: #1976d2; }
+.dot-medio        { background: #f59e0b; }
+.dot-bajo         { background: #e53935; }
+
+// ── PANEL DE GUARDADO ─────────────────────────────────────────
+.ica-save-panel {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.ica-save-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $ica-yellow;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.ica-eval-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+
+  &.status-nueva  { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.75); }
+  &.status-activa { background: rgba(67,160,71,0.35);   color: #a5d6a7; border: 1px solid rgba(165,214,167,0.4); }
+}
+
+.btn-ica {
+  background: $ica-green; color: $ica-white;
+  border: none; border-radius: 6px;
+  padding: 6px 14px; font-weight: 600;
+  transition: background 0.2s;
+  &:hover:not(:disabled) { background: $ica-green-dark; color: $ica-white; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-ica-yellow {
+  background: $ica-yellow; color: $ica-green-dark;
+  border: none; border-radius: 6px;
+  padding: 6px 14px; font-weight: 700;
+  transition: background 0.2s;
+  &:hover:not(:disabled) { background: $ica-yellow-dark; color: $ica-green-dark; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.ica-msg-ok {
+  font-size: 0.78rem; font-weight: 600;
+  color: #a5d6a7;
+  background: rgba(67,160,71,0.2);
+  border-radius: 6px; padding: 4px 10px;
+}
+.ica-msg-error {
+  font-size: 0.78rem; font-weight: 600;
+  color: #ef9a9a;
+  background: rgba(229,57,53,0.2);
+  border-radius: 6px; padding: 4px 10px;
+}
+
+// ── SCORE CARDS ───────────────────────────────────────────────
+.ica-score-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+}
+.ica-score-label {
+  font-size: 0.72rem; text-transform: uppercase;
+  font-weight: 700; color: #666; letter-spacing: 0.5px;
+}
+.ica-score-value {
+  font-size: 1.9rem; font-weight: 800; line-height: 1;
+  &.score-ok   { color: $ica-green; }
+  &.score-fail { color: #e53935; }
+}
+.ica-score-bar {
+  height: 5px; background: #e0e0e0;
+  border-radius: 10px; overflow: hidden; margin: 2px 0;
+}
+.ica-score-fill {
+  height: 100%; border-radius: 10px; transition: width 0.4s ease;
+  &.fill-ok   { background: $ica-green; }
+  &.fill-fail { background: #e53935; }
+}
+
+.ica-global-card {
+  border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; text-align: center;
+  &.global-excelente { background: linear-gradient(135deg, #1b5e20, #388e3c); }
+  &.global-alto      { background: linear-gradient(135deg, #0d47a1, #1976d2); }
+  &.global-medio     { background: linear-gradient(135deg, #e65100, #f59e0b); }
+  &.global-bajo      { background: linear-gradient(135deg, #b71c1c, #e53935); }
+}
+.global-label  { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 0.5px; }
+.global-value  { font-size: 2.4rem; font-weight: 900; color: $ica-white; line-height: 1; margin: 4px 0; }
+.global-nivel  { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+// ── TABS ──────────────────────────────────────────────────────
+.ica-tabs {
+  ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: $ica-green !important; font-weight: 700;
+  }
+  ::ng-deep .mat-mdc-tab-indicator .mdc-tab-indicator__content {
+    border-color: $ica-green !important;
+  }
+}
+.ica-tab-header {
+  background: $ica-green-light;
+  border-left: 4px solid $ica-green;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+}
+.text-ica-green { color: $ica-green !important; }
+
+// ── TARJETAS DE INDICADOR ─────────────────────────────────────
+.indicador-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 3px 12px rgba(46,122,53,0.15); }
+}
+.indicador-header {
+  display: flex; align-items: center; gap: 10px;
+  background: $ica-green-light;
+  border-bottom: 1px solid #c8e6c9;
+  padding: 10px 14px;
+}
+.indicador-id {
+  background: $ica-green; color: $ica-white;
+  font-weight: 700; font-size: 0.78rem;
+  padding: 2px 8px; border-radius: 20px;
+  flex-shrink: 0; letter-spacing: 0.3px;
+}
+.indicador-titulo {
+  font-weight: 700; font-size: 0.92rem;
+  color: $ica-green-dark; flex: 1;
+}
+.indicador-badge {
+  font-size: 0.75rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px; flex-shrink: 0;
+  &.badge-ok   { background: #e8f5e9; color: $ica-green;  border: 1px solid #a5d6a7; }
+  &.badge-fail { background: #ffebee; color: #c62828;     border: 1px solid #ef9a9a; }
+  &.badge-warn { background: #fffde7; color: #f57f17;     border: 1px solid #ffe082; }
+}
+.indicador-body {
+  padding: 12px 14px;
+  background: $ica-white;
+}
+.indicador-desc {
+  font-size: 0.85rem; color: #555; line-height: 1.55;
+  margin-bottom: 12px;
+  background: #fafafa;
+  border-left: 3px solid #c8e6c9;
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+}
+.indicador-actions {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+
+// ── SELECT ────────────────────────────────────────────────────
+.ica-select {
+  max-width: 280px; font-size: 0.85rem;
+  border-radius: 6px; font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+  &.select-ok   { border-color: $ica-green; background: #f1f8e9; color: $ica-green-dark; }
+  &.select-fail { border-color: #e53935;    background: #ffebee; color: #b71c1c; }
+  &.select-warn { border-color: #f59e0b;    background: #fffde7; color: #7b5800; }
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+.ica-modal-header {
+  background: linear-gradient(135deg, $ica-green-dark, $ica-green);
+  border-bottom: 3px solid $ica-yellow;
+}
+
+// ── RESPONSIVE ────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .ica-main-title  { font-size: 1.2rem; }
+  .global-value    { font-size: 1.8rem; }
+  .ica-score-value { font-size: 1.5rem; }
+  .ica-select      { max-width: 100%; }
+  .indicador-actions { flex-direction: column; align-items: flex-start; }
+  .ica-save-panel  { padding: 12px 14px; }
+}

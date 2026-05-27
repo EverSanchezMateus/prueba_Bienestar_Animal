@@ -11,6 +11,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     BreakpointObserver,
-    provideHttpClient()
+    provideHttpClient(),
   ]
 };
