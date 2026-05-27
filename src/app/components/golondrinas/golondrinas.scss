@@ -1,0 +1,234 @@
+// ================================================================
+// golondrinas.scss – ICA Bienestar Animal Codornices v1.0 (2024)
+// ================================================================
+
+// Importar módulo de color de Dart Sass (elimina warnings de deprecación)
+@use 'sass:color';
+
+$ica-primary:   #1a6b3c;
+$ica-secondary: #f8f9fa;
+$ica-border:    #dee2e6;
+$ica-text:      #333;
+
+// ================================================================
+// 1. UTILIDADES GENERALES
+// ================================================================
+.w-100 { width: 100%; }
+
+// ================================================================
+// 2. COLORES DE ESTADO (Cumplimiento ICA)
+// ================================================================
+.text-success { color: #198754 !important; }
+.text-danger  { color: #dc3545 !important; }
+.text-warning { color: #f59e0b !important; }
+
+// ================================================================
+// 3. WIZARD – BARRA DE PASOS
+// ================================================================
+.wizard-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid $ica-border;
+    background: #fff;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .step-label {
+    font-size: 0.72rem;
+    color: #aaa;
+    text-align: center;
+    max-width: 90px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  &.active {
+    .step-circle {
+      border-color: $ica-primary;
+      background: $ica-primary;
+      color: #fff;
+    }
+    .step-label { color: $ica-primary; font-weight: 700; }
+  }
+
+  &.done {
+    .step-circle {
+      border-color: color.adjust($ica-primary, $lightness: -10%);
+      background: color.adjust($ica-primary, $lightness: 50%);
+      color: $ica-primary;
+    }
+    .step-label { color: $ica-primary; }
+  }
+}
+
+.wizard-connector {
+  width: 60px;
+  height: 2px;
+  background: $ica-border;
+  margin-bottom: 20px;
+  transition: background 0.2s;
+
+  &.done { background: $ica-primary; }
+}
+
+// ================================================================
+// 4. SISTEMA PRODUCTIVO – CARDS DE SELECCIÓN
+// ================================================================
+.sistema-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px solid $ica-border;
+  border-radius: 10px;
+  padding: 14px 24px;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.15s;
+  flex: 1;
+  max-width: 160px;
+
+  mat-icon { font-size: 28px; color: #aaa; transition: color 0.15s; }
+  span      { font-weight: 700; font-size: 1rem; color: #555; }
+  small     { font-size: 0.72rem; color: #aaa; }
+
+  &:hover {
+    border-color: color.adjust($ica-primary, $lightness: 20%);
+    background:   color.adjust($ica-primary, $lightness: 58%);
+  }
+
+  &.selected {
+    border-color: $ica-primary;
+    background:   color.adjust($ica-primary, $lightness: 55%);
+    mat-icon { color: $ica-primary; }
+    span      { color: $ica-primary; }
+    small     { color: color.adjust($ica-primary, $lightness: -5%); }
+  }
+}
+
+// ================================================================
+// 5. MUESTREO – RESUMEN CALCULADO
+// ================================================================
+.muestreo-resumen {
+  border: 1px solid color.adjust($ica-primary, $lightness: 40%);
+  border-radius: 10px;
+  background: color.adjust($ica-primary, $lightness: 60%);
+  padding: 16px;
+}
+
+.muestreo-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: $ica-primary;
+  margin-bottom: 12px;
+
+  mat-icon { font-size: 18px; }
+}
+
+.muestreo-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.muestreo-item {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid color.adjust($ica-primary, $lightness: 35%);
+  border-radius: 8px;
+  padding: 8px 16px;
+  min-width: 120px;
+  flex: 1;
+}
+
+.muestreo-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: #888;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.muestreo-valor {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $ica-text;
+
+  &.highlight { color: $ica-primary; font-size: 1.6rem; }
+}
+
+// 6. TABLA (Angular Material mdc)
+// ================================================================
+th.mat-mdc-header-cell {
+  background-color: $ica-secondary;
+  font-weight: bold;
+  color: $ica-text;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 12px !important;
+  border-bottom: 2px solid $ica-primary;
+}
+
+td.mat-mdc-cell {
+  padding: 10px !important;
+  vertical-align: middle;
+}
+
+tr.mat-mdc-row:hover {
+  background-color: #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+// 7. COMPONENTES DE INTERFAZ
+// ================================================================
+.mat-mdc-tab-body-wrapper {
+  padding-top: 15px;
+}
+
+.form-select {
+  max-width: 170px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+
+  &:focus {
+    border-color: $ica-primary;
+    box-shadow: 0 0 0 2px rgba($ica-primary, 0.2);
+  }
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 0.5em 0.8em;
+}
+
+// 8. CARDS
+// ================================================================
+.card {
+  border-radius: 10px;
+  border: none;
+}

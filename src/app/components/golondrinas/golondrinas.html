@@ -1,0 +1,486 @@
+<div class="container-fluid p-4">
+
+  <!-- ══════════════════════════════════════════
+       WIZARD – BARRA DE PASOS
+       ══════════════════════════════════════════ -->
+  <div class="wizard-bar mb-4">
+    <div class="wizard-step" [class.active]="pasoActivo === 1" [class.done]="pasoActivo > 1">
+      <div class="step-circle">{{ pasoActivo > 1 ? '✓' : '1' }}</div>
+      <div class="step-label">Información del predio</div>
+    </div>
+    <div class="wizard-connector" [class.done]="pasoActivo > 1"></div>
+    <div class="wizard-step" [class.active]="pasoActivo === 2" [class.done]="pasoActivo > 2">
+      <div class="step-circle">{{ pasoActivo > 2 ? '✓' : '2' }}</div>
+      <div class="step-label">Plan de muestreo</div>
+    </div>
+    <div class="wizard-connector" [class.done]="pasoActivo > 2"></div>
+    <div class="wizard-step" [class.active]="pasoActivo === 3">
+      <div class="step-circle">3</div>
+      <div class="step-label">Evaluación ICA</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 1 – INFORMACIÓN DEL PREDIO
+       ══════════════════════════════════════════ -->
+  <div *ngIf="pasoActivo === 1" class="card shadow-sm border-0 p-4">
+    <h5 class="fw-bold mb-1"><mat-icon class="align-middle me-1">location_on</mat-icon> Información del Predio</h5>
+    <p class="text-muted small mb-4">Complete los datos del lugar y el responsable de la evaluación.</p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Nombre de la granja / predio <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.nombre"
+               placeholder="Ej: Granja El Nogal">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Código ICA del predio</label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.codigoPredio"
+               placeholder="Ej: 12345-COD">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Municipio <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.municipio"
+               placeholder="Ej: Zipaquirá">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Departamento</label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.departamento"
+               placeholder="Ej: Cundinamarca">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold">Dirección / Vereda</label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.direccion"
+               placeholder="Ej: Vereda La Paz, Km 3 vía al norte">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Responsable de la evaluación <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="infoPredio.responsable"
+               placeholder="Nombre completo del evaluador">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Fecha de visita <span class="text-danger">*</span></label>
+        <input type="date" class="form-control" [(ngModel)]="infoPredio.fechaVisita">
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <button class="btn btn-success" [disabled]="!infoPredioCompleta" (click)="avanzarPaso()">
+        Siguiente <mat-icon class="align-middle">arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 2 – PLAN DE MUESTREO
+       ══════════════════════════════════════════ -->
+  <div *ngIf="pasoActivo === 2" class="card shadow-sm border-0 p-4">
+    <h5 class="fw-bold mb-1"><mat-icon class="align-middle me-1">bug_report</mat-icon> Plan de Muestreo ICA 2024</h5>
+    <p class="text-muted small mb-4">La cantidad de aves y el sistema determinan qué criterios aplican y cómo se pondera la evaluación.</p>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Total de aves en el predio <span class="text-danger">*</span></label>
+        <input type="number" class="form-control" [(ngModel)]="totalAves" min="1"
+               placeholder="Ej: 350">
+        <small class="text-muted">Define si aplica MBG y el peso de cada grupo.</small>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Sistema productivo <span class="text-danger">*</span></label>
+        <div class="d-flex gap-3 mt-2">
+          <div class="sistema-card" [class.selected]="sistemaProductivo === 'piso'"
+               (click)="sistemaProductivo = 'piso'">
+            <mat-icon>layers</mat-icon>
+            <span>PISO</span>
+            <small>Corral / galpón</small>
+          </div>
+          <div class="sistema-card" [class.selected]="sistemaProductivo === 'jaula'"
+               (click)="sistemaProductivo = 'jaula'">
+            <mat-icon>grid_on</mat-icon>
+            <span>JAULA</span>
+            <small>Batería / colectiva</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen de muestreo calculado automáticamente -->
+    <div *ngIf="totalAves > 0" class="muestreo-resumen">
+      <div class="muestreo-header">
+        <mat-icon>science</mat-icon>
+        Plan de muestreo generado automáticamente – ICA 2024
+      </div>
+      <div class="muestreo-grid">
+        <div class="muestreo-item">
+          <span class="muestreo-label">Categoría</span>
+          <span class="muestreo-valor">{{ masde200Aves ? '≥ 200 aves' : '< 200 aves' }}</span>
+        </div>
+        <div class="muestreo-item">
+          <span class="muestreo-label">Galpones a muestrear</span>
+          <span class="muestreo-valor">{{ galponesAMuestrear }}</span>
+        </div>
+        <div class="muestreo-item">
+          <span class="muestreo-label">Puntos de muestreo</span>
+          <span class="muestreo-valor">{{ puntosMuestreo }}</span>
+        </div>
+        <div class="muestreo-item">
+          <span class="muestreo-label">Aves por punto</span>
+          <span class="muestreo-valor">{{ avesPorPunto }}</span>
+        </div>
+        <div class="muestreo-item">
+          <span class="muestreo-label">Total aves a evaluar</span>
+          <span class="muestreo-valor highlight">{{ totalAvesMuestra }}</span>
+        </div>
+      </div>
+
+      <!-- Alertas de impacto según configuración -->
+      <div class="alert alert-info d-flex gap-2 align-items-start mt-3 mb-0 py-2">
+        <mat-icon style="font-size:18px;flex-shrink:0;margin-top:2px;">info</mat-icon>
+        <div style="font-size:0.85rem;">
+          <b>Pesos aplicados:</b>
+          MBA {{ (pesoMBA * 100) | number:'1.0-0' }}% ·
+          MBR {{ (pesoMBR * 100) | number:'1.0-0' }}% ·
+          MBG {{ (pesoMBG * 100) | number:'1.0-0' }}%
+          <span *ngIf="!masde200Aves"> — <em>MBG no aplica para predios con &lt;200 aves.</em></span>
+          <br>
+          <b>Sistema {{ sistemaProductivo === 'piso' ? 'PISO' : 'JAULA' }}:</b>
+          <span *ngIf="sistemaProductivo === 'piso'"> se evalúan criterios 1.3 (calidad cama) y 1.14 (espacio en piso). Se excluyen 1.4 y 1.13 de jaula.</span>
+          <span *ngIf="sistemaProductivo === 'jaula'"> se evalúan criterios 1.4 (integridad jaula) y 1.13 (espacio en jaula). Se excluyen 1.3 y 1.14 de piso.</span>
+          <span *ngIf="!masde200Aves"><br><b>Criterio 2.10 Mortalidad:</b> excluido del cálculo (solo aplica ≥200 aves).</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-outline-secondary" (click)="retrocederPaso()">
+        <mat-icon class="align-middle">arrow_back</mat-icon> Atrás
+      </button>
+      <button class="btn btn-success" [disabled]="!muestreoConfigurado" (click)="avanzarPaso()">
+        Iniciar evaluación <mat-icon class="align-middle">arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 3 – EVALUACIÓN ICA
+       ══════════════════════════════════════════ -->
+  <div *ngIf="pasoActivo === 3">
+
+    <!-- CABECERA CON RESUMEN -->
+    <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+      <div class="row g-0">
+
+        <div class="col-md-8 p-4 bg-white">
+          <h2 class="fw-bold mb-0">{{ infoPredio.nombre || 'Evaluación de Bienestar Animal' }}</h2>
+          <p class="text-muted small mb-2">
+            {{ infoPredio.municipio }}{{ infoPredio.departamento ? ', ' + infoPredio.departamento : '' }} ·
+            Responsable: {{ infoPredio.responsable }} ·
+            {{ infoPredio.fechaVisita | date:'dd/MM/yyyy' }}
+          </p>
+          <p class="text-muted small mb-3">
+            Sistema: <b>{{ sistemaProductivo === 'piso' ? 'PISO' : 'JAULA' }}</b> ·
+            Aves: <b>{{ totalAves | number }}</b> ·
+            Muestra: <b>{{ totalAvesMuestra }} aves</b> ({{ galponesAMuestrear }} galpón{{ galponesAMuestrear > 1 ? 'es' : '' }}, {{ puntosMuestreo }} puntos × {{ avesPorPunto }} aves)
+          </p>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <div class="p-2 border rounded bg-light text-center" style="min-width: 110px;">
+              <small class="d-block text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">
+                MBR ({{ (pesoMBR * 100) | number:'1.0-0' }}%)
+              </small>
+              <span class="fs-5 fw-bold" [ngClass]="promedioMBR >= 75 ? 'text-success' : 'text-danger'">
+                {{ promedioMBR | number:'1.0-0' }}%
+              </span>
+            </div>
+            <div class="p-2 border rounded bg-light text-center" style="min-width: 110px;">
+              <small class="d-block text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">
+                MBA ({{ (pesoMBA * 100) | number:'1.0-0' }}%)
+              </small>
+              <span class="fs-5 fw-bold" [ngClass]="promedioMBA >= 75 ? 'text-success' : 'text-danger'">
+                {{ promedioMBA | number:'1.0-0' }}%
+              </span>
+            </div>
+            <div class="p-2 border rounded bg-light text-center" style="min-width: 110px;">
+              <small class="d-block text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">
+                MBG ({{ (pesoMBG * 100) | number:'1.0-0' }}%)
+              </small>
+              <span class="fs-5 fw-bold"
+                [ngClass]="!masde200Aves ? 'text-muted' : promedioMBG >= 75 ? 'text-success' : 'text-danger'">
+                {{ masde200Aves ? (promedioMBG | number:'1.0-0') + '%' : 'N/A' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 p-4 text-center text-white d-flex flex-column justify-content-center"
+  [ngClass]="estadoFinal.color">
+  <span class="text-uppercase small fw-bold">Calificación Global</span>
+  <h1 class="display-3 fw-bold mb-0">{{ calificacionGlobal }}%</h1>
+  <h3 class="mb-0 fw-light">{{ estadoFinal.nivel }}</h3>
+  <small class="mt-1 opacity-75">{{ estadoFinal.descripcion }}</small>
+
+  <div class="d-flex gap-2 mt-3 justify-content-center">
+
+    <!-- Guardar en BD -->
+    <button class="btn btn-success btn-sm fw-semibold"
+            [disabled]="guardando || evaluacionGuardada"
+            (click)="guardarEvaluacion()">
+      <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">
+        {{ guardando ? 'hourglass_empty' : evaluacionGuardada ? 'check_circle' : 'save' }}
+      </mat-icon>
+      {{ guardando ? 'Guardando...' : evaluacionGuardada ? 'Guardada ✓' : 'Guardar' }}
+    </button>
+
+    <!-- Exportar PDF -->
+    <button class="btn btn-light btn-sm fw-semibold" (click)="generarPDF()">
+      <mat-icon style="font-size:16px;line-height:16px;vertical-align:middle;">picture_as_pdf</mat-icon>
+      Exportar PDF
+    </button>
+
+  </div>
+
+  <div class="mt-3">
+    <div *ngIf="cargandoRecomendaciones" class="alert alert-info mb-3">
+      Generando recomendaciones de IA…
+    </div>
+
+    <div *ngIf="recomendacionesError" class="alert alert-warning mb-3">
+      {{ recomendacionesError }}
+    </div>
+
+    <div *ngIf="recomendacionesIA.length" class="card card-body mb-3 text-dark">
+      <h5 class="mb-3">Recomendaciones de IA</h5>
+      <div *ngFor="let item of recomendacionesIA" class="mb-3">
+        <strong>{{ item.title }}</strong>
+        <p class="mb-0">{{ item.detail }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="!cargandoRecomendaciones && !recomendacionesIA.length && recomendacionesTexto" class="card card-body mb-3 text-dark">
+      <h5 class="mb-3">Texto de recomendaciones de IA</h5>
+      <p class="mb-0">{{ recomendacionesTexto }}</p>
+    </div>
+  </div>
+
+</div>
+      </div>
+    </div>
+
+    <!-- TABS DE EVALUACIÓN -->
+    <mat-tab-group dynamicHeight class="shadow-sm rounded bg-white">
+
+      <!-- TAB MBR -->
+      <mat-tab label="1. RECURSOS (MBR)">
+        <div class="p-3">
+          <div class="alert alert-light border d-flex gap-2 align-items-center mb-2 py-2">
+            <mat-icon style="font-size:16px;color:#1a6b3c;">info</mat-icon>
+            <small>
+              Sistema <b>{{ sistemaProductivo === 'piso' ? 'PISO' : 'JAULA' }}</b>:
+              evaluando <b>{{ criteriosMBRActivos.length }}</b> de 14 criterios MBR.
+              <span *ngIf="sistemaProductivo === 'piso'">Se excluyen 1.4 y 1.13 (solo jaula).</span>
+              <span *ngIf="sistemaProductivo === 'jaula'">Se excluyen 1.3 y 1.14 (solo piso).</span>
+            </small>
+          </div>
+          <table mat-table [dataSource]="criteriosMBRActivos" class="w-100">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element"><b>{{ element.id }}</b></td>
+            </ng-container>
+            <ng-container matColumnDef="desc">
+              <th mat-header-cell *matHeaderCellDef>Indicador MBR</th>
+              <td mat-cell *matCellDef="let element">{{ element.desc }}</td>
+            </ng-container>
+            <ng-container matColumnDef="seleccion">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Puntaje</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <select class="form-select form-select-sm" [(ngModel)]="element.puntos">
+                  <option *ngFor="let op of element.opciones" [ngValue]="op.valor">{{ op.texto }}</option>
+                </select>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="comentario">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Comentario</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'comentario')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.comentario ? 'chat' : 'chat_bubble_outline' }}</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="imagen">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Imagen</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'imagen')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}</mat-icon>
+                  <span *ngIf="element.imagenes.length > 0" class="ms-1">{{ element.imagenes.length }}</span>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- TAB MBA -->
+      <mat-tab label="2. ANIMAL (MBA)">
+        <div class="p-3">
+          <div *ngIf="!masde200Aves" class="alert alert-warning d-flex align-items-center gap-2 mb-2 py-2">
+            <mat-icon style="font-size:18px;">info</mat-icon>
+            <small>El criterio <strong>2.10 Mortalidad</strong> no aplica para predios con menos de 200 aves y se excluye del cálculo.</small>
+          </div>
+          <table mat-table [dataSource]="criteriosMBAActivos" class="w-100">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element"><b>{{ element.id }}</b></td>
+            </ng-container>
+            <ng-container matColumnDef="desc">
+              <th mat-header-cell *matHeaderCellDef>Indicador MBA</th>
+              <td mat-cell *matCellDef="let element">{{ element.desc }}</td>
+            </ng-container>
+            <ng-container matColumnDef="seleccion">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Puntaje</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <select class="form-select form-select-sm" [(ngModel)]="element.puntos">
+                  <option *ngFor="let op of element.opciones" [ngValue]="op.valor">{{ op.texto }}</option>
+                </select>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="comentario">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Comentario</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'comentario')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.comentario ? 'chat' : 'chat_bubble_outline' }}</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="imagen">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Imagen</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'imagen')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}</mat-icon>
+                  <span *ngIf="element.imagenes.length > 0" class="ms-1">{{ element.imagenes.length }}</span>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- TAB MBG -->
+      <mat-tab label="3. GESTIÓN (MBG)">
+        <div class="p-3">
+          <div *ngIf="!masde200Aves" class="alert alert-warning d-flex align-items-center gap-2 mb-3 py-2">
+            <mat-icon style="font-size:18px;">info</mat-icon>
+            <small>Las <strong>Medidas Basadas en la Gestión (MBG)</strong> no aplican para predios con menos de 200 aves. Su peso es <strong>0%</strong> en la calificación global.</small>
+          </div>
+          <table mat-table [dataSource]="criteriosMBG" class="w-100">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element"><b>{{ element.id }}</b></td>
+            </ng-container>
+            <ng-container matColumnDef="desc">
+              <th mat-header-cell *matHeaderCellDef>Indicador MBG</th>
+              <td mat-cell *matCellDef="let element">{{ element.desc }}</td>
+            </ng-container>
+            <ng-container matColumnDef="seleccion">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Puntaje</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <select class="form-select form-select-sm" [(ngModel)]="element.puntos">
+                  <option *ngFor="let op of element.opciones" [ngValue]="op.valor">{{ op.texto }}</option>
+                </select>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="comentario">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Comentario</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.comentario ? 'btn-warning' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'comentario')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.comentario ? 'chat' : 'chat_bubble_outline' }}</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="imagen">
+              <th mat-header-cell *matHeaderCellDef class="text-center">Imagen</th>
+              <td mat-cell *matCellDef="let element" class="text-center">
+                <button class="btn btn-sm" [ngClass]="element.imagenes.length > 0 ? 'btn-info' : 'btn-outline-secondary'"
+                  (click)="abrirModal(element, 'imagen')">
+                  <mat-icon style="font-size:16px;line-height:16px;">{{ element.imagenes.length > 0 ? 'photo_library' : 'add_photo_alternate' }}</mat-icon>
+                  <span *ngIf="element.imagenes.length > 0" class="ms-1">{{ element.imagenes.length }}</span>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+
+    <!-- Botón atrás desde evaluación -->
+    <div class="mt-3">
+      <button class="btn btn-outline-secondary btn-sm" (click)="retrocederPaso()">
+        <mat-icon class="align-middle" style="font-size:16px;">arrow_back</mat-icon> Volver al muestreo
+      </button>
+    </div>
+
+  </div><!-- /PASO 3 -->
+
+  <!-- ══════════════════════════════════════════
+       MODAL – Comentario / Imagen
+       ══════════════════════════════════════════ -->
+  <div class="modal-backdrop fade show" *ngIf="modalActivo" (click)="cerrarModal()"></div>
+
+  <div class="modal fade show d-block" *ngIf="modalActivo" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ modalTipo === 'comentario' ? '💬 Comentario' : '📎 Imágenes' }} — {{ modalActivo!.id }}
+          </h5>
+          <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <ng-container *ngIf="modalTipo === 'comentario'">
+            <textarea class="form-control" rows="4" placeholder="Escribe un comentario..."
+              [(ngModel)]="modalActivo!.comentario"></textarea>
+          </ng-container>
+
+          <ng-container *ngIf="modalTipo === 'imagen'">
+            <input type="file" class="form-control mb-3" accept="image/*" multiple
+              (change)="onImagenSeleccionada($event, modalActivo!)">
+            <div class="row g-2 mt-1">
+              <div class="col-6" *ngFor="let img of modalActivo!.imagenes; let i = index">
+                <div class="position-relative">
+                  <img [src]="img" class="img-fluid rounded"
+                    style="max-height:150px;object-fit:cover;width:100%;">
+                  <button class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1"
+                    (click)="eliminarImagen(modalActivo!, i)">
+                    <mat-icon style="font-size:14px;line-height:14px;">close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p *ngIf="modalActivo!.imagenes.length === 0" class="text-muted text-center mt-2">
+              No hay imágenes adjuntas
+            </p>
+          </ng-container>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" (click)="cerrarModal()">Guardar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

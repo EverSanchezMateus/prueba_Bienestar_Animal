@@ -2,7 +2,11 @@ import { Routes } from '@angular/router';
 import { AdminPanel } from './components/admin-panel/admin-panel';
 //import { Login } from './login/login';
 import { Inicio } from './components/inicio/inicio';
-import { Grupo01 } from './components/grupo01/grupo01';
+import { GolondrinasComponent } from './components/golondrinas/golondrinas';
+import { provideAnimations } from '@angular/platform-browser/animations';
+
+
+
 
 export const routes: Routes = [
     
@@ -13,12 +17,12 @@ export const routes: Routes = [
         children:[
             {path:'',redirectTo:'inicio',pathMatch:'full'},
             { path: 'inicio', component: Inicio },
-            { path: 'grupo01', component: Grupo01 },
+            { path: 'golondrinas', component: GolondrinasComponent },
 
         ]
     },
     { path: '**', redirectTo: 'Bienestar-animal', pathMatch: 'full' }
 
 
-];
+];      
 
